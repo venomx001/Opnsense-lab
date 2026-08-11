@@ -1,0 +1,58 @@
+# Custom Suricata Rules for OpenSOC Network Lab
+# Place this file at: /usr/local/etc/suricata/rules/local.rules
+# Then reference it in suricata.yaml under rule-files section
+
+# ============================================================
+# RULE 1 — Nmap TCP Scan Detection
+# MITRE: T1046 — Network Service Discovery
+# ============================================================
+alert tcp any any -> $HOME_NET any (msg:"LOCAL Nmap TCP Scan Detected"; flags:S; threshold: type threshold, track by_src, count 20, seconds 3; classtype:attempted-recon; sid:9000001; rev:1;)
+
+# ============================================================
+# RULE 2 — FTP connection to target
+# MITRE: T1190 — Exploit Public-Facing Application
+# ============================================================
+alert tcp any any -> 192.168.200.11 21 (msg:"LOCAL FTP Connection to Metasploitable Target"; flow:to_server,established; classtype:policy-violation; sid:9000002; rev:1;)
+
+# ============================================================
+# RULE 3 — VSFTPD 2.3.4 Backdoor Trigger
+# MITRE: T1190 — Exploit Public-Facing Application
+# CVE: CVE-2011-2523
+# ============================================================
+alert tcp any any -> 192.168.200.11 21 (msg:"LOCAL VSFTPD 2.3.4 Backdoor Trigger - Smiley in USERNAME"; flow:to_server,established; content:"USER "; content:":)"; distance:0; classtype:attempted-admin; sid:9000003; rev:1;)
+
+# ============================================================
+# RULE 4 — VSFTPD Backdoor Shell on Port 6200
+# MITRE: T1059 — Command and Scripting Interpreter
+# ============================================================
+alert tcp any any -> 192.168.200.11 6200 (msg:"LOCAL VSFTPD Backdoor Shell Connection Port 6200"; flow:to_server,established; classtype:attempted-admin; sid:9000004; rev:1;)
+
+# ============================================================
+# RULE 5 — SSH Brute Force
+# MITRE: T1110.001 — Brute Force: Password Guessing
+# ============================================================
+alert tcp any any -> $HOME_NET 22 (msg:"LOCAL SSH Brute Force Attempt"; flow:to_server; threshold: type threshold, track by_src, count 5, seconds 60; classtype:attempted-admin; sid:9000005; rev:1;)
+
+# ============================================================
+# RULE 6 — Malicious User-Agent: BlackSun
+# MITRE: T1071.001 — Application Layer Protocol: Web Protocols
+# ============================================================
+alert http any any -> $HOME_NET any (msg:"LOCAL Malicious User-Agent BlackSun Detected"; http.user_agent; content:"BlackSun"; classtype:trojan-activity; sid:9000007; rev:1;)
+
+# ============================================================
+# RULE 7 — Nikto Web Scanner
+# MITRE: T1046 — Network Service Discovery
+# ============================================================
+alert http any any -> $HOME_NET 80 (msg:"LOCAL Nikto Web Scanner Detected"; http.user_agent; content:"Nikto"; classtype:attempted-recon; sid:9000008; rev:1;)
+
+# ============================================================
+# RULE 8 — Metasploit Default Port 4444
+# MITRE: T1059 — Command and Scripting Interpreter
+# ============================================================
+alert tcp $HOME_NET any -> any 4444 (msg:"LOCAL Metasploit Default Listener Port 4444"; flow:to_server,established; classtype:trojan-activity; sid:9000009; rev:1;)
+
+# ============================================================
+# RULE 9 — Internal Port Scan
+# MITRE: T1046 — Network Service Discovery
+# ============================================================
+alert tcp $HOME_NET any -> $HOME_NET any (msg:"LOCAL Internal Port Scan Detected"; flags:S; threshold: type threshold, track by_src, count 30, seconds 5; classtype:attempted-recon; sid:9000010; rev:1;)
