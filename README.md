@@ -123,8 +123,8 @@ opnsense-lab/
 ├── configs/
 │   └── suricata-rules/     # Custom local rules
 ├── playbooks/
-│   └── nmap-detection-response.md
-└── screenshots/            # Evidence screenshots
+    └── nmap-detection-response.md
+
 ```
 
 ---
@@ -143,27 +143,4 @@ opnsense-lab/
 
 ---
 
-## 🔗 Related Project
 
-This lab pairs with my SIEM lab:
-[OpenSOC Lab](https://github.com/venomx001/opensoc-lab) — Wazuh SIEM + Windows endpoint detection
-
-Together they demonstrate the complete attack-to-detection pipeline:
-- OpenSOC Lab = endpoint telemetry and SIEM analysis
-- This lab = network-level attack simulation and IDS detection
-
----
-
-## 👤 Author
-
-**[Your Name]**
-Fresher SOC Analyst | Blue Team Enthusiast
-[LinkedIn] · [GitHub]
-
-> ⭐ Star the repo if this helped you!
-
----
-
-## 📄 License
-
-MIT License
