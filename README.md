@@ -137,9 +137,9 @@ opnsense-lab/
 - [x] Nmap scan detection (SID 2024364)
 - [x] VSFTPD backdoor exploit and detection
 - [x] eve.json raw log analysis
-- [ ] Custom Suricata rules for lab-specific detections
-- [ ] Forward eve.json to Wazuh SIEM for centralised analysis
-- [ ] Add SSH brute force detection scenario
+- [x] Custom Suricata rules for lab-specific detections
+- [x] Forward eve.json to Wazuh SIEM for centralised analysis
+- [x] Add SSH brute force detection scenario
 
 ---
 
